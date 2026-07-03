@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Hive — Dimitar Minchev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-mark"><span class="seal" aria-hidden="true">D</span><span>Dimitar Minchev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="https://github.com/MRVLSWheat" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero placeholder — replace with Unity scene screenshot -->
+<div class="project-hero" style="background:var(--ink); display:flex; align-items:center; justify-content:center; min-height:400px;">
+  <p style="font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,236,222,0.4);">Add hero screenshot here</p>
+</div>
+
+<div class="container">
+  <header class="project-header">
+    <p class="project-eyebrow">Unity · PC VR (Meta Quest) · Solo Developer</p>
+    <h1 class="project-title">The Hive</h1>
+    <dl class="project-meta">
+      <div><dt>Role</dt><dd>Solo Developer</dd></div>
+      <div><dt>Engine</dt><dd>Unity / Meta XR Toolkit</dd></div>
+      <div><dt>Context</dt><dd>Coursework — CMGT Year 2</dd></div>
+      <div><dt>Status</dt><dd>In development</dd></div>
+    </dl>
+  </header>
+
+  <main class="project-body">
+    <p class="project-desc">
+      A first-person VR survival-management game set 30 years from now. The player is a state-assigned grower cultivating plants on hexagonal balconies — the last remaining source of fuel, oxygen and power. Plants are currency: grow, harvest, package, hand over to a government drone.
+    </p>
+
+    <div class="img-grid-2">
+      <div class="img-placeholder">VR scene — balcony environment screenshot</div>
+      <div class="img-placeholder">Plant growth states screenshot</div>
+    </div>
+    <p class="img-caption">Add Unity scene screenshots — balcony layout and plant states</p>
+
+    <div class="img-grid-2">
+      <div class="img-placeholder">Unity editor — VR rig hierarchy</div>
+      <div class="img-placeholder">TurnManager inspector view</div>
+    </div>
+    <p class="img-caption">Unity editor views showing the VR interaction setup</p>
+
+    <p class="section-label">Technical</p>
+
+    <!-- VR loop diagram -->
+    <div class="diagram-frame">
+      <svg viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VR game loop diagram">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="var(--ink-soft)"/>
+          </marker>
+        </defs>
+        <style>text{font-family:'IBM Plex Mono',monospace;fill:var(--ink);font-size:12px;} .sub{fill:var(--ink-soft);font-size:10px;}</style>
+        <!-- Stages -->
+        <rect x="10"  y="50" width="110" height="60" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="65"  y="77" text-anchor="middle" font-weight="600">Receive</text>
+        <text x="65"  y="95" text-anchor="middle" class="sub">seeds + pods</text>
+
+        <line x1="120" y1="80" x2="148" y2="80" stroke="var(--ink-soft)" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <rect x="150" y="50" width="110" height="60" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="205" y="77" text-anchor="middle" font-weight="600">Plant</text>
+        <text x="205" y="95" text-anchor="middle" class="sub">hexagonal pods</text>
+
+        <line x1="260" y1="80" x2="288" y2="80" stroke="var(--ink-soft)" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <rect x="290" y="50" width="110" height="60" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="345" y="77" text-anchor="middle" font-weight="600">Grow</text>
+        <text x="345" y="95" text-anchor="middle" class="sub">growth states</text>
+
+        <line x1="400" y1="80" x2="428" y2="80" stroke="var(--ink-soft)" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <rect x="430" y="50" width="110" height="60" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="485" y="77" text-anchor="middle" font-weight="600">Harvest</text>
+        <text x="485" y="95" text-anchor="middle" class="sub">+ package</text>
+
+        <line x1="540" y1="80" x2="568" y2="80" stroke="var(--ink-soft)" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <rect x="570" y="50" width="140" height="60" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="640" y="72" text-anchor="middle" font-weight="600" fill="var(--accent)">Drone handoff</text>
+        <text x="640" y="90" text-anchor="middle" class="sub">→ compensation</text>
+        <text x="640" y="106" text-anchor="middle" class="sub">→ next cycle</text>
+      </svg>
+    </div>
+    <p class="img-caption">Core game loop — plants as currency, drone as the collection mechanism</p>
+
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:0.95rem;margin-bottom:2rem;line-height:1.75;">
+      The comfort system is built into the loop: a <code>TurnManager</code> script listens for changes on a world-space dropdown and toggles between the Meta XR <code>SnapTurnProvider</code> and <code>ContinuousTurnProvider</code> without requiring the player to leave the headset.
+    </p>
+
+    <nav class="project-nav" aria-label="Project navigation">
+      <a href="opbouwdag.html">← Opbouwdag</a>
+      <a href="egg-inc.html">Egg, Inc. →</a>
+    </nav>
+  </main>
+</div>
+
+<footer>
+  <div class="container">
+    <span>Dimitar Minchev — 2026</span>
+    <ul class="footer-links">
+      <li><a href="https://github.com/MRVLSWheat" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://mrvls-wheat.itch.io/" target="_blank" rel="noopener">Itch.io</a></li>
+      <li><a href="mailto:d.minchev.b98@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

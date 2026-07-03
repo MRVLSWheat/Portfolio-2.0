@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arduino Robot — Dimitar Minchev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-mark"><span class="seal" aria-hidden="true">D</span><span>Dimitar Minchev</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="https://github.com/MRVLSWheat" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+      </a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero: placeholder until robot photo is available -->
+<div class="project-hero" style="background:#1a1612; min-height:420px; display:flex; align-items:center; justify-content:center;">
+  <p style="font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,236,222,0.3);">Replace with robot photo</p>
+</div>
+
+<div class="container">
+  <header class="project-header">
+    <p class="project-eyebrow">Arduino · C++ · Hardware Prototyping</p>
+    <h1 class="project-title">Arduino Robot<br><em style="font-size:0.6em; font-style:italic; font-weight:400; opacity:0.6;">Dual-OLED animated eyes</em></h1>
+    <dl class="project-meta">
+      <div><dt>Role</dt><dd>Solo Build</dd></div>
+      <div><dt>Platform</dt><dd>Arduino (×2) · SSD1306 OLED (×2)</dd></div>
+      <div><dt>Protocols</dt><dd>I²C · CAN bus</dd></div>
+      <div><dt>Key component</dt><dd>TCA9548A I²C Multiplexer</dd></div>
+    </dl>
+  </header>
+
+  <main class="project-body">
+
+    <p class="project-desc">
+      A robot with two animated OLED eyes, each running expressive pupil animations that react to ambient light. The core problem: both displays share the same I²C address — a hardware conflict that standard wiring can't solve. The fix was a TCA9548A multiplexer, which lets the Arduino switch channels and address each display independently.
+    </p>
+
+    <!-- Photo placeholders — replace when photos are ready -->
+    <div class="img-grid-2">
+      <div class="img-placeholder">Photo: robot front — both OLED eyes lit</div>
+      <div class="img-placeholder">Photo: close-up of OLED displays showing animated pupils</div>
+    </div>
+    <p class="img-caption">Add robot photos here — front view and OLED close-up</p>
+
+    <div class="img-grid-3">
+      <div class="img-placeholder">Photo: TCA9548A multiplexer on breadboard</div>
+      <div class="img-placeholder">Photo: CAN bus wiring between two Arduinos</div>
+      <div class="img-placeholder">Photo: full hardware assembly</div>
+    </div>
+    <p class="img-caption">Hardware details — multiplexer, CAN bus wiring, full assembly</p>
+
+    <!-- WIRING DIAGRAM -->
+    <p class="section-label">Wiring diagram</p>
+    <div class="diagram-frame">
+      <svg viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arduino robot wiring diagram">
+        <style>
+          text { font-family: 'IBM Plex Mono', monospace; fill: var(--ink); font-size: 11px; }
+          .ttl { font-weight: 600; font-size: 13px; }
+          .sub { font-size: 9.5px; fill: var(--ink-soft); }
+          .pin { font-size: 9px; fill: var(--ink-soft); }
+          .accent { fill: var(--accent); }
+          .wire-i2c  { stroke: #4A7FB5; stroke-width: 1.5; fill: none; }
+          .wire-can  { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+          .wire-pwr  { stroke: #C8873A; stroke-width: 1.5; fill: none; }
+          .wire-gnd  { stroke: #6E6557; stroke-width: 1; fill: none; stroke-dasharray: 3 2; }
+          .wire-sig  { stroke: #5A8A5A; stroke-width: 1.5; fill: none; }
+        </style>
+        <defs>
+          <marker id="a1" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0L8 4L0 8z" fill="var(--ink-soft)"/>
+          </marker>
+          <marker id="a-i2c" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0L8 4L0 8z" fill="#4A7FB5"/>
+          </marker>
+          <marker id="a-can" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0L8 4L0 8z" fill="var(--accent)"/>
+          </marker>
+          <marker id="a-sig" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0L8 4L0 8z" fill="#5A8A5A"/>
+          </marker>
+        </defs>
+
+        <!-- ── ARDUINO 1 (main) ── -->
+        <rect x="30" y="180" width="150" height="160" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="105" y="202" text-anchor="middle" class="ttl">Arduino 1</text>
+        <text x="105" y="220" text-anchor="middle" class="sub">Main controller</text>
+        <text x="45"  y="248" class="pin">SDA (A4) ──▶</text>
+        <text x="45"  y="268" class="pin">SCL (A5) ──▶</text>
+        <text x="45"  y="292" class="pin">CAN TX ──▶</text>
+        <text x="45"  y="312" class="pin">CAN RX ◀──</text>
+        <text x="45"  y="332" class="pin">A0 (LDR in) ◀──</text>
+
+        <!-- ── TCA9548A MULTIPLEXER ── -->
+        <rect x="290" y="140" width="160" height="180" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="370" y="163" text-anchor="middle" class="ttl accent">TCA9548A</text>
+        <text x="370" y="181" text-anchor="middle" class="sub">I²C Multiplexer</text>
+        <text x="370" y="200" text-anchor="middle" class="sub">addr: 0x70</text>
+        <text x="305" y="228" class="pin">◀── SDA in</text>
+        <text x="305" y="248" class="pin">◀── SCL in</text>
+        <line x1="290" y1="272" x2="450" y2="272" stroke="var(--line)" stroke-dasharray="2 2"/>
+        <text x="305" y="292" class="pin">CH0 ──▶ OLED L</text>
+        <text x="305" y="312" class="pin">CH1 ──▶ OLED R</text>
+
+        <!-- ── OLED LEFT ── -->
+        <rect x="550" y="80" width="130" height="90" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="615" y="103" text-anchor="middle" class="ttl">OLED Left</text>
+        <text x="615" y="121" text-anchor="middle" class="sub">SSD1306 · 128×64</text>
+        <text x="615" y="139" text-anchor="middle" class="sub">addr: 0x3C</text>
+        <text x="615" y="157" text-anchor="middle" class="sub">← left eye animation</text>
+
+        <!-- ── OLED RIGHT ── -->
+        <rect x="550" y="210" width="130" height="90" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+        <text x="615" y="233" text-anchor="middle" class="ttl">OLED Right</text>
+        <text x="615" y="251" text-anchor="middle" class="sub">SSD1306 · 128×64</text>
+        <text x="615" y="269" text-anchor="middle" class="sub">addr: 0x3C</text>
+        <text x="615" y="287" text-anchor="middle" class="sub">← right eye animation</text>
+
+        <!-- NOTE: same address, different channels -->
+        <text x="556" y="330" class="sub accent">Both displays share address 0x3C.</text>
+        <text x="556" y="344" class="sub accent">Multiplexer selects which one responds.</text>
+
+        <!-- ── LDR (light sensor) ── -->
+        <rect x="30" y="390" width="130" height="70" rx="4" fill="var(--bg-raised)" stroke="var(--line)" stroke-dasharray="3 2"/>
+        <text x="95"  y="414" text-anchor="middle" class="ttl" font-size="12">LDR Sensor</text>
+        <text x="95"  y="432" text-anchor="middle" class="sub">voltage divider</text>
+        <text x="95"  y="450" text-anchor="middle" class="sub">→ pupil size</text>
+
+        <!-- ── CAN MODULE ── -->
+        <rect x="30" y="30" width="150" height="80" rx="4" fill="var(--bg-raised)" stroke="var(--line)" stroke-dasharray="3 2"/>
+        <text x="105" y="58"  text-anchor="middle" class="ttl" font-size="12">MCP2515</text>
+        <text x="105" y="76"  text-anchor="middle" class="sub">CAN Controller</text>
+        <text x="105" y="94"  text-anchor="middle" class="sub">SPI — on Arduino 1</text>
+
+        <!-- ── ARDUINO 2 ── -->
+        <rect x="580" y="380" width="150" height="110" rx="4" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+        <text x="655" y="402" text-anchor="middle" class="ttl">Arduino 2</text>
+        <text x="655" y="420" text-anchor="middle" class="sub">Receiver</text>
+        <text x="595" y="445" class="pin">CAN RX ◀──</text>
+        <text x="595" y="465" class="pin">CAN TX ──▶</text>
+        <text x="595" y="485" class="pin">→ secondary logic</text>
+
+        <!-- ── WIRES: I2C ── -->
+        <!-- Arduino1 SDA → MUX SDA -->
+        <path class="wire-i2c" d="M180,243 H260 V225 H290" marker-end="url(#a-i2c)"/>
+        <!-- Arduino1 SCL → MUX SCL -->
+        <path class="wire-i2c" d="M180,263 H265 V245 H290" marker-end="url(#a-i2c)"/>
+        <!-- MUX CH0 → OLED Left -->
+        <path class="wire-i2c" d="M450,288 H490 V125 H550" marker-end="url(#a-i2c)"/>
+        <!-- MUX CH1 → OLED Right -->
+        <path class="wire-i2c" d="M450,308 H500 V255 H550" marker-end="url(#a-i2c)"/>
+
+        <!-- ── WIRES: CAN bus ── -->
+        <!-- Arduino1 CAN TX → Arduino2 CAN RX (via cable) -->
+        <path class="wire-can" d="M180,287 H720 V440 H730" marker-end="url(#a-can)"/>
+        <path class="wire-can" d="M180,307 H715 V460 H730" marker-end="url(#a-can)"/>
+        <text x="390" y="280" class="sub accent" text-anchor="middle">CAN bus (twisted pair)</text>
+
+        <!-- ── WIRE: LDR → Arduino1 ── -->
+        <path class="wire-sig" d="M160,425 H220 V327 H180" marker-end="url(#a-sig)"/>
+
+        <!-- ── LEGEND ── -->
+        <rect x="290" y="420" width="230" height="90" rx="3" fill="var(--bg-raised)" stroke="var(--line)"/>
+        <text x="305" y="440" class="sub" font-weight="600">Legend</text>
+        <line x1="305" y1="455" x2="335" y2="455" class="wire-i2c"/>
+        <text x="342" y="459" class="sub">I²C (SDA / SCL)</text>
+        <line x1="305" y1="472" x2="335" y2="472" class="wire-can"/>
+        <text x="342" y="476" class="sub">CAN bus</text>
+        <line x1="305" y1="489" x2="335" y2="489" class="wire-sig"/>
+        <text x="342" y="493" class="sub">Analog signal (LDR)</text>
+        <line x1="305" y1="503" x2="335" y2="503" class="wire-gnd"/>
+        <text x="342" y="507" class="sub">Power / GND (shared)</text>
+      </svg>
+    </div>
+    <p class="img-caption">Wiring diagram — TCA9548A multiplexer routes I²C to each OLED; CAN bus connects the two Arduinos</p>
+
+    <!-- The problem / solution -->
+    <p class="section-label">The problem</p>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.75;">
+      Both SSD1306 OLED displays use I²C address <code>0x3C</code> by default. Connecting both to the same I²C bus means every transmission reaches both simultaneously — you can't address one without the other responding. Standard workaround: use displays with different addresses. Problem: most cheap SSD1306 modules have no address-select pads.
+    </p>
+
+    <p class="section-label">The fix</p>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.75;">
+      A TCA9548A I²C multiplexer sits between the Arduino and both displays. The Arduino addresses the multiplexer at <code>0x70</code> and selects which channel (0 or 1) is active before each transaction. Only the selected display's channel is connected to the bus — the other is electrically isolated. Each display thinks it's the only one on the bus.
+    </p>
+
+    <p class="section-label">CAN bus</p>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:0.95rem;margin-bottom:1.5rem;line-height:1.75;">
+      A second Arduino handles additional robot logic. Rather than a direct serial link (which ties up both processors and requires strict timing), the two boards communicate over CAN bus via MCP2515 modules. CAN is message-based and asynchronous — either board can transmit when it has something to say, and both continue running independently. It's the same protocol used in automotive ECU networks.
+    </p>
+
+    <p class="section-label">Eye animation</p>
+    <p style="max-width:64ch;color:var(--ink-soft);font-size:0.95rem;margin-bottom:2rem;line-height:1.75;">
+      Each OLED renders an animated eye: a circular iris with a pupil that contracts in bright light (read from the LDR via voltage divider on A0) and dilates in low light. Sparkle frames are drawn at random intervals. The multiplexer is switched per frame — left eye rendered, channel switched, right eye rendered — fast enough that both appear to animate simultaneously.
+    </p>
+
+    <nav class="project-nav" aria-label="Project navigation">
+      <a href="tidy-spell.html">← Tidy Spell</a>
+      <span></span>
+    </nav>
+
+  </main>
+</div>
+
+<footer>
+  <div class="container">
+    <span>Dimitar Minchev — 2026</span>
+    <ul class="footer-links">
+      <li><a href="https://github.com/MRVLSWheat" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://mrvls-wheat.itch.io/" target="_blank" rel="noopener">Itch.io</a></li>
+      <li><a href="mailto:d.minchev.b98@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
